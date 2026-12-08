@@ -10,6 +10,7 @@ import { startRouter, buildHash, saveSelection, loadSelection } from './router.j
 import { tok, palette } from './theme.js';
 import { initUI, icon, callout, disclosure, toast, viewTransition, scrollSpy, reducedMotion, setEarthCity, setEarthAnimEnabled, isEarthAnimEnabled } from './ui.js';
 import { initMascot, mascotSvg } from './mascot.js';
+import { renderLab } from './lab/index.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const main = $('#main');
@@ -532,6 +533,6 @@ async function boot() {
   pt.addEventListener('change', () => { S.plain = pt.checked; try { localStorage.setItem('td:plain', S.plain ? '1' : '0'); } catch { /* ignore */ } window.dispatchEvent(new HashChangeEvent('hashchange')); });
   // Each page renders inside a short fade/slide transition; the router itself is unchanged.
   const view = (fn) => (params) => viewTransition(main, () => fn(params));
-  startRouter({ home: view(home), trends: view(trends), explore: legacyExplore, discover: legacyDiscover, pollution: view(pollution), compare: view(compare), data: view(dataPage), about: legacyAbout }, view(notFound));
+  startRouter({ home: view(home), trends: view(trends), explore: legacyExplore, discover: legacyDiscover, pollution: view(pollution), compare: view(compare), lab: view((p) => renderLab(main, p, { series: S.series, vars: S.vars, regions: S.regions })), data: view(dataPage), about: legacyAbout }, view(notFound));
 }
 boot();
